@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Today Grocers - Online Grocery Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h1>Day Today Grocers</h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for products...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="user-actions">
+                    <a href="#" id="admin-toggle"><i class="fas fa-user-cog"></i> Admin</a>
+                    <a href="#" onclick="showPage('cart')"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+                    <a href="#" onclick="showPage('login')"><i class="fas fa-user"></i> Account</a>
+                </div>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('groceries')">Groceries</a></li>
+                    <li><a href="#" onclick="showPage('new')">New In</a></li>
+                    <li><a href="#" onclick="showPage('delivery')">Delivery</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page active" id="home">
+        <div class="hero">
+            <h2>Fresh Groceries Delivered to Your Door</h2>
+            <p>Shop from the comfort of your home and get your groceries delivered or ready for collection</p>
+            <button class="btn" onclick="showPage('groceries')">Shop Now</button>
+        </div>
+    </section>
+
+    <section class="page" id="groceries">
+        <div class="container">
+            <h2>All Groceries</h2>
+            <div class="products-grid" id="products-container"></div>
+        </div>
+    </section>
+
+    <section class="page" id="cart">
+        <div class="container">
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal:</span><span id="cart-subtotal">£0.00</span></div>
+                <div class="summary-row"><span>Delivery:</span><span id="cart-delivery">£2.99</span></div>
+                <div class="summary-row summary-total"><span>Total:</span><span id="cart-total">£2.99</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>© 2025 Day Today Grocers</p></footer>
+</body>
+</html>
